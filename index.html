@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои Госуслуги • Демо</title>
+    <!-- Подключаем шрифт для современного вида (аналог шрифта Госуслуг) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ (CSS) ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Главный контейнер — имитация окна браузера */
+        .mockup {
+            max-width: 1200px;
+            width: 100%;
+            background-color: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Шапка (хедер) в стиле Госуслуг */
+        .header {
+            background-color: #1C3B6F; /* фирменный синий */
+            color: white;
+            padding: 16px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background-color: white;
+            color: #1C3B6F;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+        }
+        .logo-text small {
+            font-size: 14px;
+            font-weight: 300;
+            opacity: 0.8;
+            display: block;
+        }
+
+        .user-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            cursor: default;
+        }
+
+        /* Поисковая строка */
+        .search-bar {
+            background-color: #f5f7fa;
+            padding: 18px 30px;
+            border-bottom: 1px solid #e0e4e9;
+        }
+        .search-input {
+            background-color: white;
+            border-radius: 60px;
+            padding: 14px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #d0d7e0;
+            width: 60%;
+        }
+        .search-input span {
+            color: #6c7a8e;
+        }
+        .search-input input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        /* Основная часть с карточками */
+        .content {
+            padding: 30px;
+        }
+
+        .greeting {
+            font-size: 24px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .greeting .name {
+            color: #1C3B6F;
+            font-weight: 600;
+        }
+
+        /* Сетка услуг (плитки) */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background-color: #ffffff;
+            border: 1px solid #e8edf3;
+            border-radius: 24px;
+            padding: 20px 16px;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0, 35, 70, 0.05);
+            cursor: default;
+            text-align: center;
+        }
+        .service-card:hover {
+            border-color: #1C3B6F;
+            box-shadow: 0 6px 14px rgba(28, 59, 111, 0.1);
+        }
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .service-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .service-desc {
+            font-size: 13px;
+            color: #5f6b7a;
+        }
+
+        /* БЛОК С ФОРМАМИ ДЛЯ ПЕРСОНАЛЬНЫХ ДАННЫХ */
+        .data-section {
+            background-color: #f9fbfd;
+            border-radius: 28px;
+            padding: 25px;
+            border: 1px solid #dde3eb;
+            margin-top: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #0b1f3a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .forms-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 22px;
+            padding: 20px;
+            flex: 1 1 280px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f7;
+        }
+
+        .form-card h3 {
+            color: #1C3B6F;
+            margin-bottom: 18px;
+            font-size: 18px;
+            border-bottom: 2px solid #e6ecf5;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            color: #3f4d60;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 18px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+            background-color: #ffffff;
+        }
+
+        .input-group input:focus {
+            border-color: #1C3B6F;
+            box-shadow: 0 0 0 3px rgba(28, 59, 111, 0.1);
+        }
+
+        /* кнопка сохранить */
+        .save-btn {
+            background-color: #1C3B6F;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 16px 36px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 25px;
+            box-shadow: 0 8px 16px -6px rgba(28,59,111,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .save-btn:hover {
+            background-color: #234b8a;
+            transform: scale(1.02);
+        }
+
+        /* Вывод сохраненных данных */
+        .saved-info {
+            margin-top: 30px;
+            background-color: #e8f0fe;
+            border-radius: 24px;
+            padding: 20px;
+            border-left: 6px solid #1C3B6F;
+        }
+
+        .saved-info h4 {
+            color: #1C3B6F;
+            margin-bottom: 12px;
+        }
+
+        #displayData {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            font-size: 15px;
+            line-height: 1.6;
+            border: 1px dashed #a0b8d4;
+            word-break: break-word;
+        }
+
+        footer {
+            background: #f0f4fa;
+            padding: 18px 30px;
+            text-align: center;
+            color: #6c86a3;
+            font-size: 14px;
+            border-top: 1px solid #dce3ec;
+        }
+
+        /* Немного адаптива */
+        @media (max-width: 700px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .search-input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="mockup">
+    <!-- ШАПКА (HTML) -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon">Г</div>
+            <div class="logo-text">Госуслуги <small>демо-версия</small></div>
+        </div>
+        <div class="user-badge" id="userBadge">
+            <span>👤</span> 
+            <span id="headerUserName">Пользователь</span>
+        </div>
+    </div>
+
+    <!-- Поиск (просто декорация) -->
+    <div class="search-bar">
+        <div class="search-input">
+            <span>🔍</span>
+            <input type="text" placeholder="Поиск услуг и информации..." value="Мои данные">
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="content">
+        <div class="greeting">
+            <span>Здравствуйте,</span>
+            <span class="name" id="greetingName">Анна Петровна</span>
+        </div>
+
+        <!-- Плитки услуг (псевдо-интерфейс) -->
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <div class="service-title">Паспорт</div>
+                <div class="service-desc">Замена, данные</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <div class="service-title">Здоровье</div>
+                <div class="service-desc">Запись к врачу</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚗</div>
+                <div class="service-title">Транспорт</div>
+                <div class="service-desc">Штрафы, ТО</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👪</div>
+                <div class="service-title">Семья</div>
+                <div class="service-desc">Пособия</div>
+            </div>
+        </div>
+
+        <!-- БЛОК ВВОДА ПЕРСОНАЛЬНЫХ ДАННЫХ (то, что просил ты) -->
+        <div class="data-section">
+            <div class="section-title">
+                <span>📋</span> Мои данные для ввода
+            </div>
+            
+            <div class="forms-row">
+                <!-- Карточка: Паспортные данные -->
+                <div class="form-card">
+                    <h3>Паспорт РФ</h3>
+                    <div class="input-group">
+                        <label>Фамилия</label>
+                        <input type="text" id="lastName" placeholder="Иванова" value="Петрова">
+                    </div>
+                    <div class="input-group">
+                        <label>Имя</label>
+                        <input type="text" id="firstName" placeholder="Анна" value="Анна">
+                    </div>
+                    <div class="input-group">
+                        <label>Отчество</label>
+                        <input type="text" id="middleName" placeholder="Сергеевна" value="Сергеевна">
+                    </div>
+                    <div class="input-group">
+                        <label>Серия и номер</label>
+                        <input type="text" id="passport" placeholder="45 06 123456" value="45 12 987654">
+                    </div>
+                </div>
+
+                <!-- Карточка: Контакты и СНИЛС -->
+                <div class="form-card">
+                    <h3>Контакты и СНИЛС</h3>
+                    <div class="input-group">
+                        <label>Телефон</label>
+                        <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" value="+7 (915) 555-66-77">
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="mail@example.com" value="anna.pe@mail.ru">
+                    </div>
+                    <div class="input-group">
+                        <label>СНИЛС</label>
+                        <input type="text" id="snils" placeholder="123-456-789 00" value="188-235-476 33">
+                    </div>
+                    <div class="input-group">
+                        <label>Дата рождения</label>
+                        <input type="text" id="birthdate" placeholder="ДД.ММ.ГГГГ" value="15.03.1988">
+                    </div>
+                </div>
+
+                <!-- Карточка: Адрес регистрации -->
+                <div class="form-card">
+                    <h3>Адрес проживания</h3>
+                    <div class="input-group">
+                        <label>Регион</label>
+                        <input type="text" id="region" value="Московская обл.">
+                    </div>
+                    <div class="input-group">
+                        <label>Город</label>
+                        <input type="text" id="city" value="Москва">
+                    </div>
+                    <div class="input-group">
+                        <label>Улица</label>
+                        <input type="text" id="street" value="Ленина">
+                    </div>
+                    <div class="input-group">
+                        <label>Дом/кв</label>
+                        <input type="text" id="house" value="д.10, кв.55">
+                    </div>
+                </div>
+            </div>
+
+            <!-- КНОПКА СОХРАНЕНИЯ (JavaScript trigger) -->
+            <button class="save-btn" id="saveDataBtn">💾 Сохранить мои данные</button>
+
+            <!-- ОТОБРАЖЕНИЕ СОХРАНЕННЫХ ДАННЫХ -->
+            <div class="saved-info">
+                <h4>📌 Введённые персональные данные (последнее сохранение)</h4>
+                <div id="displayData">
+                    <!-- Сюда JavaScript будет вставлять данные из полей -->
+                    Заполните поля и нажмите "Сохранить".
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer>
+        ⚡ Демо-портал. Все данные хранятся только в вашем браузере. Не являются реальной учётной записью.
+    </footer>
+</div>
+
+<!-- ========== JAVASCRIPT (ЛОГИКА) ========== -->
+<script>
+    (function() {
+        // Функция для обновления интерфейса (имя в шапке и приветствии)
+        function updateGreetingAndBadge() {
+            const lastName = document.getElementById('lastName').value.trim() || 'Петрова';
+            const firstName = document.getElementById('firstName').value.trim() || 'Анна';
+            const middleName = document.getElementById('middleName').value.trim() || 'Сергеевна';
+            
+            // Формируем имя как в Госуслугах: Имя + первая буква отчества (или полное)
+            let shortName = firstName + ' ' + lastName;
+            let fullName = lastName + ' ' + firstName + ' ' + middleName;
+            
+            const greetingElem = document.getElementById('greetingName');
+            if (greetingElem) {
+                greetingElem.textContent = shortName; // Привет, Анна Петрова
+            }
+            
+            const badgeElem = document.getElementById('headerUserName');
+            if (badgeElem) {
+                // В бейдже можно показать фамилию с инициалами
+                let initials = firstName.charAt(0) + (middleName ? middleName.charAt(0) : '');
+                badgeElem.textContent = lastName + ' ' + initials + '.'; // Петрова А.С.
+            }
+        }
+
+        // Функция сбора данных из всех полей и вывода в блок
+        function collectAndDisplayData() {
+            // Получаем значения инпутов
+            const lastName = document.getElementById('lastName').value;
+            const firstName = document.getElementById('firstName').value;
+            const middleName = document.getElementById('middleName').value;
+            const passport = document.getElementById('passport').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const snils = document.getElementById('snils').value;
+            const birthdate = document.getElementById('birthdate').value;
+            const region = document.getElementById('region').value;
+            const city = document.getElementById('city').value;
+            const street = document.getElementById('street').value;
+            const house = document.getElementById('house').value;
+
+            // Формируем строку для вывода
+            const fullAddress = `${region}, г. ${city}, ул. ${street}, ${house}`;
+            
+            let displayText = `
+            <strong>ФИО:</strong> ${lastName} ${firstName} ${middleName}<br>
+            <strong>Паспорт:</strong> ${passport}<br>
+            <strong>Телефон:</strong> ${phone}<br>
+            <strong>Email:</strong> ${email}<br>
+            <strong>СНИЛС:</strong> ${snils}<br>
+            <strong>Дата рождения:</strong> ${birthdate}<br>
+            <strong>Адрес:</strong> ${fullAddress}
+            `;
+
+            // Проверка на пустые поля (подсказка)
+            if (!lastName && !firstName) {
+                displayText = '⚠️ Поля почти пусты. Введите данные и сохраните.';
+            }
+
+            document.getElementById('displayData').innerHTML = displayText;
+
+            // Дополнительно обновляем имя в хедере
+            updateGreetingAndBadge();
+        }
+
+        // Навешиваем обработчик на кнопку "Сохранить"
+        const saveBtn = document.getElementById('saveDataBtn');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', function(e) {
+                e.preventDefault(); // на всякий случай, если вдруг форма
+                collectAndDisplayData();
+            });
+        }
+
+        // Дополнительно: загрузить демо-данные при старте (сразу покажем)
+        window.addEventListener('load', function() {
+            collectAndDisplayData(); // заполнит блок значениями по умолчанию
+            
+            // Также можно добавить автозаполнение если хочется, но значения уже в атрибутах value
+        });
+
+        // Хотим, чтобы имя обновлялось и при ручном вводе? Можно добавить "live" режим
+        // но оставим по кнопке, как обычно в личном кабинете.
+        // Добавим небольшую интерактивность: при потере фокуса с полей имени перерисовка
+        const nameFields = ['lastName', 'firstName', 'middleName'];
+        nameFields.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('blur', updateGreetingAndBadge);
+            }
+        });
+
+        // Также можно сделать чтобы при изменении любого поля показывалось предупреждение, но не будем усложнять
+    })();
+</script>
+
+<!-- Небольшой дополнительный стиль для исправления кнопок в демо -->
+<style>
+    .save-btn:active {
+        transform: scale(0.98);
+        background-color: #153057;
+    }
+    #displayData {
+        transition: 0.2s;
+    }
+</style>
+</body>
+</html>
